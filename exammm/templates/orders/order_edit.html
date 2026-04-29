@@ -1,0 +1,38 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Изменение статуса заказа{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Изменение статуса заказа #{{ order.id }}</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Клиент:</strong> {{ order.user.username }}</p>
+                    <p><strong>Товар:</strong> {{ order.product.name }}</p>
+                    <p><strong>Количество:</strong> {{ order.quantity }}</p>
+                    <p><strong>Сумма:</strong> {{ order.total_price|floatformat:2 }} ₽</p>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Статус</label>
+                            <select name="status" id="status" class="form-control">
+                                <option value="new" {% if order.status == 'new' %}selected{% endif %}>Новый</option>
+                                <option value="processing" {% if order.status == 'processing' %}selected{% endif %}>В обработке</option>
+                                <option value="completed" {% if order.status == 'completed' %}selected{% endif %}>Выполнен</option>
+                                <option value="cancelled" {% if order.status == 'cancelled' %}selected{% endif %}>Отменён</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                        <a href="{% url 'orders:order_list' %}" class="btn btn-secondary">Назад</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

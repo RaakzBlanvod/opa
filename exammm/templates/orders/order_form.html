@@ -1,0 +1,33 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Оформление заказа</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Товар:</strong> {{ product.name }}</p>
+                    <p><strong>Цена:</strong> {{ product.final_price|floatformat:2 }} ₽</p>
+                    <p><strong>Доступно:</strong> {{ product.quantity }} шт.</p>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="quantity" class="form-label">Количество</label>
+                            <input type="number" name="quantity" id="quantity" class="form-control" 
+                                   min="1" max="{{ product.quantity }}" value="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">Оформить заказ</button>
+                        <a href="{% url 'products:product_list' %}" class="btn btn-secondary">Отмена</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
